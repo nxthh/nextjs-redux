@@ -7,7 +7,7 @@ export interface CartInfer {
   image: string;
 }
 
-const mockCartItems: CartInfer[] = [
+export const mockCartItems: CartInfer[] = [
   {
     id: 1,
     title: 'Wireless Noise-Cancelling Headphones',
