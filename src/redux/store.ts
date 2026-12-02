@@ -1,13 +1,17 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { counterSlice } from './features/counter/counterSlice';
 import { cartSlice } from './features/cart/cartSlice';
+import { ecommerceApi } from '@/redux/services/ecommerce';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       [counterSlice.reducerPath]: counterSlice.reducer, 
       [cartSlice.reducerPath]: cartSlice.reducer,
+      // add ecommerceAPI
+      [ecommerceApi.reducerPath]: ecommerceApi.reducer
     },
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(ecommerceApi.middleware)
   });
 };
 
