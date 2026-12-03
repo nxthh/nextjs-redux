@@ -1,7 +1,8 @@
 'use client';
 
 import { createColumnHelper } from '@tanstack/react-table';
-import { ArrowUpDown, MoreHorizontal } from 'lucide-react';
+import { ArrowUpDown } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import { type DataTableFeatures } from './data-table-features';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -14,22 +15,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-// Only the fields the table needs from the iShop API.
 export type Product = {
   uuid: string;
   name: string;
-  thumbnail: string | null;
-  category: { uuid: string; name: string } | null;
+  thumbnail: string;
+  category: { name: string };
   priceOut: number;
   stockQuantity: number;
 };
 
 const columnHelper = createColumnHelper<DataTableFeatures, Product>();
-
-const currency = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-});
 
 export const columns = columnHelper.columns([
   columnHelper.display({
@@ -56,96 +51,53 @@ export const columns = columnHelper.columns([
   }),
 
   columnHelper.accessor('thumbnail', {
-    id: 'thumbnail',
     header: 'Thumbnail',
-    enableSorting: false,
-    cell: ({ row }) => {
-      const src = row.original.thumbnail;
-      return src ? (
-        // Plain <img>: thumbnails come from many hosts, so next/image
-        // would need a remotePatterns entry for each of them.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={row.original.name}
-          loading='lazy'
-          referrerPolicy='no-referrer'
-          className='h-12 w-12 rounded-md border object-contain'
-        />
-      ) : (
-        <div className='bg-muted text-muted-foreground flex h-12 w-12 items-center justify-center rounded-md border text-xs'>
-          N/A
-        </div>
+    cell: ({ row }) => (
+      <img
+        src={row.original.thumbnail}
+        alt={row.original.name}
+        className='h-12 w-12 rounded-md object-contain'
+      />
+    ),
+  }),
+
+  columnHelper.accessor('name', {
+    header: ({ column }) => {
+      return (
+        <Button
+          variant='ghost'
+          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+        >
+          Name
+          <ArrowUpDown className='ml-2 h-4 w-4' />
+        </Button>
       );
     },
   }),
 
-  columnHelper.accessor('name', {
-    id: 'name',
-    header: ({ column }) => (
-      <Button
-        variant='ghost'
-        onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-      >
-        Name
-        <ArrowUpDown className='ml-2 h-4 w-4' />
-      </Button>
-    ),
-    cell: ({ row }) => (
-      <div className='max-w-[280px] truncate font-medium'>
-        {row.original.name}
-      </div>
-    ),
-  }),
-
-  columnHelper.accessor((row) => row.category?.name ?? '—', {
+  columnHelper.accessor((row) => row.category.name, {
     id: 'category',
     header: 'Category',
   }),
 
   columnHelper.accessor('priceOut', {
-    id: 'price',
-    header: ({ column }) => (
-      <div className='text-right'>
-        <Button
-          variant='ghost'
-          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-        >
-          Price
-          <ArrowUpDown className='ml-2 h-4 w-4' />
-        </Button>
-      </div>
-    ),
-    cell: ({ row }) => (
-      <div className='text-right font-medium'>
-        {currency.format(row.original.priceOut)}
-      </div>
-    ),
+    header: () => <div className='text-right'>Price</div>,
+    cell: ({ row }) => {
+      const price = parseFloat(row.getValue('priceOut'));
+      const formatted = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+      }).format(price);
+
+      return <div className='text-right font-medium'>{formatted}</div>;
+    },
   }),
 
   columnHelper.accessor('stockQuantity', {
-    id: 'stock',
-    header: ({ column }) => (
-      <div className='text-right'>
-        <Button
-          variant='ghost'
-          onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-        >
-          Stock
-          <ArrowUpDown className='ml-2 h-4 w-4' />
-        </Button>
-      </div>
+    header: () => <div className='text-right'>Stock</div>,
+    cell: ({ row }) => (
+      <div className='text-right'>{row.getValue('stockQuantity')}</div>
     ),
-    cell: ({ row }) => {
-      const stock = row.original.stockQuantity;
-      return (
-        <div
-          className={`text-right ${stock === 0 ? 'text-destructive font-medium' : ''}`}
-        >
-          {stock === 0 ? 'Out of stock' : stock}
-        </div>
-      );
-    },
   }),
 
   columnHelper.display({
@@ -168,12 +120,9 @@ export const columns = columnHelper.columns([
             >
               Copy product ID
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View product</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
     },
-    enableHiding: false,
   }),
 ]);

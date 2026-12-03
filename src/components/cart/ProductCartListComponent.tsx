@@ -18,7 +18,7 @@ export default function ProductCartListComponent() {
       <button
         type='button'
         onClick={() => setIsOpen(true)}
-        className='fixed right-5 top-5 z-30 flex items-center gap-3 rounded-full bg-[#00b206] px-5 py-3 font-semibold text-white shadow-lg'
+        className='fixed right-5 bottom-5 z-30 flex items-center gap-3 rounded-full bg-[#00b206] px-5 py-3 font-semibold text-white shadow-lg'
         aria-label='Open shopping cart'
       >
         Cart
