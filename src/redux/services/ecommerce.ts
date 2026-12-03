@@ -1,70 +1,46 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+export type Product = {
+  uuid: string;
+  name: string;
+  description: string;
+  priceOut: number;
+  discount: number;
+  stockQuantity: number;
+  availability: boolean;
+  thumbnail: string | null;
+  category: {
+    name: string;
+  } | null;
+};
+
+export type ProductPage = {
+  content: Product[];
+  totalPages: number;
+  totalElements: number;
+  number: number;
+  size: number;
+};
 
 export const ecommerceApi = createApi({
-  reducerPath: 'ecommerceApi',
+  reducerPath: "ecommerceApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_DUMMY_BASE_URL,
+    baseUrl: process.env.NEXT_PUBLIC_ISHOP_BASE_URL,
   }),
   endpoints: (builder) => ({
-    // get, post, put delete
-    // get all products
-    getAllProducts: builder.query<[], { limit: number; skip: number }>({
-      query: ({ limit, skip }) => ({
-        url: `/products?limit=${limit}&skip=${skip}`,
+    getAllProducts: builder.query<ProductPage, { page: number; size: number }>({
+      query: ({ page, size }) => ({
+        url: "/products",
+        params: { page, size },
       }),
     }),
-
-    // get single product
-    getSingleProductById: builder.query({
-      query: (id) => ({
-        url: `/products/${id}`,
+    getSingleProductById: builder.query<Product, string>({
+      query: (uuid) => ({
+        url: `/products/${uuid}`,
       }),
     }),
-
-    // add new product
-    addNewProduct: builder.mutation<undefined, { title: string }>({
-      query: ({ title }) => ({
-        url: `/products/add`,
-        method: 'POST',
-        // headers: {
-        //   'Content-Type': 'application/json',
-        //   // 'Authorization': `bearer token`
-        // },
-        body: title,
-      }),
-    }),
-
-    // update existing product by id
-    updateExistingProductById: builder.mutation<undefined, {id: number, title: string}>({
-        query: ({id, title}) => ({
-            url: `/products/${id}`,
-            method: `PUT`,
-            headers: {
-                'Content-Type': 'application/json'
-                 // 'Authorization': `bearer token`
-            },
-            body: title
-        })
-    }),
-
-    // delete existing product by id
-    deleteExistingProductById: builder.mutation<undefined, {id: number, title: string}>({
-        query: ({id, title}) => ({
-            url: `/products/${id}`,
-            method: `DELETE`,
-            headers: {
-                'Content-Type': 'application/json'
-                // 'Authorization': `bearer token`
-            }
-        })
-    })
   }),
 });
 
-export const {
-  useGetAllProductsQuery,
-  useGetSingleProductByIdQuery,
-  useAddNewProductMutation,
-  useUpdateExistingProductByIdMutation,
-  useDeleteExistingProductByIdMutation
-} = ecommerceApi;
+export const { useGetAllProductsQuery, useGetSingleProductByIdQuery } =
+  ecommerceApi;

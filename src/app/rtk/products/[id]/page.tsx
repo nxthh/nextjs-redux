@@ -1,16 +1,11 @@
-
-import SingleProductCardComponentRTK from '@/components/rtk/SingleProductCardComponentRTK';
+import SingleProductCardComponentRTK from "@/components/rtk/SingleProductCardComponentRTK";
 
 export default async function SingleProductPage({
   params,
 }: {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
 
-  return (
-    
-      <SingleProductCardComponentRTK id={id} />
-   
-  );
+  return <SingleProductCardComponentRTK id={id} />;
 }
