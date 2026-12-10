@@ -29,10 +29,8 @@ export async function generateMetadata(
   { params }: Props,
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  // read route params
   const { id } = await params;
 
-  // fetch data (fetch is memoized, so duplicate calls in the same request are free)
   const product = await getProduct(id);
 
   if (!product) {
@@ -42,10 +40,12 @@ export async function generateMetadata(
     };
   }
 
-  // extend (rather than replace) parent metadata
   const previousImages = (await parent).openGraph?.images || [];
 
+  const productPath = `/rtk/products/${product.id}`;
+
   return {
+    metadataBase: new URL("https://nextjs-redux-beta.vercel.app"),
     title: product.title,
     description: product.description,
     keywords: [
@@ -54,12 +54,12 @@ export async function generateMetadata(
       product.brand ?? "",
     ].filter(Boolean),
     alternates: {
-      canonical: `/products/${product.id}`,
+      canonical: productPath,
     },
     openGraph: {
       title: product.title,
       description: product.description,
-      url: `/products/${product.id}`,
+      url: productPath,
       type: "website",
       images: [
         { url: product.thumbnail, alt: product.title },
