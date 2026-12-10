@@ -7,7 +7,7 @@ import { useGetAllProductsQuery } from '@/redux/services/ecommerce';
 export default function ProductCartListComponentRTK() {
   const { data, isLoading, isError } = useGetAllProductsQuery({
     page: 0,
-    size: 8,
+    size: 32,
   });
 
   if (isLoading) {

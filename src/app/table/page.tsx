@@ -3,11 +3,25 @@ import { DataTable } from './data-table';
 
 async function getData(): Promise<Product[]> {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_ISHOP_BASE_URL}/products?page=0&size=1000`,
+    `${process.env.NEXT_PUBLIC_DUMMY_BASE_URL}/products?limit=1000`,
     { cache: 'no-store' },
   );
   const json = await res.json();
-  return json.content;
+  return json.products.map((product: {
+    id: number;
+    title: string;
+    thumbnail: string;
+    category: string;
+    price: number;
+    stock: number;
+  }) => ({
+    uuid: String(product.id),
+    name: product.title,
+    thumbnail: product.thumbnail,
+    category: { name: product.category },
+    priceOut: product.price,
+    stockQuantity: product.stock,
+  }));
 }
 
 export default async function DemoPage() {
