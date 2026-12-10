@@ -1,5 +1,12 @@
+import { createRouteMetadata } from "@/app/metadata";
 import ProductCardComponent from '@/components/cart/ProductCartComponent'
 import ProductCartListComponent from '@/components/cart/ProductCartListComponent'
+
+export const metadata = createRouteMetadata({
+  title: "Shop Products",
+  description: "Browse popular products and add items to your shopping cart.",
+  path: "/cart",
+});
 
 export default function CartPage() {
   return (

@@ -45,7 +45,6 @@ export async function generateMetadata(
   const productPath = `/rtk/products/${product.id}`;
 
   return {
-    metadataBase: new URL("https://nextjs-redux-beta.vercel.app"),
     title: product.title,
     description: product.description,
     keywords: [

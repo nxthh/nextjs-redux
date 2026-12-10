@@ -1,5 +1,12 @@
-import { columns, Product } from './columns';
+import { createRouteMetadata } from "@/app/metadata";
+import { columns, type Product } from './columns';
 import { DataTable } from './data-table';
+
+export const metadata = createRouteMetadata({
+  title: "Product Table",
+  description: "Browse product details, categories, prices, and stock levels.",
+  path: "/table",
+});
 
 async function getData(): Promise<Product[]> {
   const res = await fetch(

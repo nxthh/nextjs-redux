@@ -10,8 +10,19 @@ const googleSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hello Fullstack Class!",
-  description: "Message from ISTAD Fullstack Gen3 class",
+  metadataBase: new URL("https://nextjs-redux-beta.vercel.app"),
+  title: {
+    default: "Redux Store",
+    template: "%s | Redux Store",
+  },
+  description: "Browse products and manage your shopping cart.",
+  openGraph: {
+    siteName: "Redux Store",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

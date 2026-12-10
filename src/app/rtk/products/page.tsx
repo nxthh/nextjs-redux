@@ -1,5 +1,11 @@
+import { createRouteMetadata } from "@/app/metadata";
 import ProductCartListComponentRTK from '@/components/rtk/ProductCardListComponentRTK';
-import React from 'react';
+
+export const metadata = createRouteMetadata({
+  title: "Product Catalog",
+  description: "Browse the product catalog and explore available products.",
+  path: "/rtk/products",
+});
 
 export default function ProductPage() {
   return (

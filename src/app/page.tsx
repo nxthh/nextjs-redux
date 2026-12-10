@@ -1,4 +1,11 @@
 import Image from "next/image";
+import { createRouteMetadata } from "@/app/metadata";
+
+export const metadata = createRouteMetadata({
+  title: "Home",
+  description: "Explore the Redux Store and browse our product catalog.",
+  path: "/",
+});
 
 export default function Home() {
   return (
